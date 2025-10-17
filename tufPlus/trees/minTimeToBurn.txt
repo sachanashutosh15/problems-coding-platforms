@@ -1,0 +1,44 @@
+class Solution{
+	private:
+		void dfs(TreeNode* node, TreeNode* start, unordered_map<TreeNode*, TreeNode*>& childParentMap) {
+			if (!node) return;
+			if (node == start) return;
+			if (node->left) {
+				childParentMap[node->left] = node;
+			}
+			if (node->right) {
+				childParentMap[node->right] = node;
+			}
+		}
+	public:
+		int timeToBurnTree(TreeNode* root, int start){
+			unordered_map<TreeNode*, TreeNode*> childParentMap;
+			dfs(root, start, childParentMap);
+			unordered_set<TreeNode*> visited;
+			queue<TreeNode*> q;
+			q.push(start);
+			visited.insert(start);
+			int res = 0;
+			while (!q.empty()) {
+				res++;
+				int n = q.size();
+				for (int i = 0; i < n; i++) {
+					TreeNode* node = q.front();
+					q.pop();
+					if (node->left && visited.find(node->left) == visited.end()) {
+						visited.insert(node->left);
+						q.push(node->left);
+					}	
+					if (node->right && visited.find(node->right)) {
+						visited.insert(node->right);
+						q.push(node->right);
+					}
+					if (childParentMap.count(node) && visited.find(childParentMap[node]) == visited.end()) {
+						visited.insert(childParentMap[node]);
+						q.push(childParentMap[node]);
+					}
+				}
+			}
+			return res;
+		}	
+};

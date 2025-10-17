@@ -1,0 +1,20 @@
+class Solution{
+		void dfs(TreeNode* node, vector<int>& curr, vector<int>& res) {
+			if (!node) return;
+			curr.push_back(node->data);
+			if (!node->left && !node->right) {
+				res.push_back(curr);
+			} else {
+				dfs(node->left, curr, res);
+				dfs(node->right, curr, res);
+			}
+			curr.pop_back();
+		}
+	public:
+		vector<vector<int>> allRootToLeaf(TreeNode* root) {
+			vector<vector<int>> res;
+			vector<int> curr;
+			dfs(root, curr, res);
+			return res;
+		}
+};
